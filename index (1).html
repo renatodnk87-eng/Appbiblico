@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>REH STATUS DO LOBO | Força & Fé</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #06060A;
+            color: #EDEDF5;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.5;
+        }
+
+        /* scroll elegante */
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111116;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 12px;
+        }
+
+        /* header com vidro e brilho */
+        .hero {
+            text-align: center;
+            padding: 2rem 1.5rem 2rem;
+            background: radial-gradient(ellipse at 50% 0%, #14141E, #06060A);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+        .wolf-glow {
+            font-size: 4rem;
+            filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.6));
+            animation: howl 3s infinite ease;
+        }
+        @keyframes howl {
+            0% { transform: translateY(0px); text-shadow: 0 0 2px gold;}
+            50% { transform: translateY(-3px); text-shadow: 0 0 12px #D4AF37;}
+            100% { transform: translateY(0px);}
+        }
+        .hero h1 {
+            font-size: 1.9rem;
+            background: linear-gradient(130deg, #F5E2A1, #C9A03D);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .badge-streak {
+            background: rgba(212, 175, 55, 0.15);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            margin-top: 12px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* container principal */
+        .app-container {
+            max-width: 700px;
+            margin: 1.2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* cards premium com efeito vidro fosco */
+        .glass-card {
+            background: rgba(18, 18, 26, 0.85);
+            backdrop-filter: blur(4px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.2s ease;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+        .glass-card:hover {
+            border-color: #D4AF37;
+            box-shadow: 0 10px 28px rgba(212, 175, 55, 0.15);
+        }
+
+        .verse-text {
+            font-size: 1.2rem;
+            line-height: 1.45;
+            font-weight: 400;
+            border-left: 3px solid #D4AF37;
+            padding-left: 1rem;
+            margin: 0.8rem 0;
+        }
+
+        .ref-gold {
+            color: #D4AF37;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* menu estilo chips */
+        .menu-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1.8rem;
+            justify-content: center;
+        }
+        .chip {
+            background: #13131C;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            color: #CDCDE0;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            border: 1px solid #262632;
+        }
+        .chip i {
+            color: #D4AF37;
+            font-size: 0.9rem;
+        }
+        .chip.active-chip {
+            background: #D4AF37;
+            color: #0A0A0F;
+            border-color: #D4AF37;
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+        }
+        .chip.active-chip i {
+            color: #0A0A0F;
+        }
+
+        /* seções dinâmicas */
+        .dynamic-panel {
+            display: none;
+            animation: fadeSlideUp 0.25s ease;
+        }
+        .dynamic-panel.active-panel {
+            display: block;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* lista de itens */
+        .item-card {
+            background: #0F0F18;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #20202C;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .item-card:hover {
+            background: #181822;
+            border-color: #D4AF37;
+        }
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+        .fav-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: #D4AF37;
+            transition: 0.1s;
+        }
+        .search-area {
+            background: #0C0C12;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #2A2A38;
+        }
+        .search-area input {
+            background: transparent;
+            border: none;
+            width: 100%;
+            color: white;
+            outline: none;
+            font-size: 0.85rem;
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 2rem;
+            color: #8E8EA8;
+        }
+
+        /* modal interno para pré-visualização */
+        .modal-preview {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .modal-preview.show {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-content {
+            background: #14141E;
+            border-radius: 2rem;
+            max-width: 85%;
+            width: 320px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid #D4AF37;
+        }
+        .btn-close-modal {
+            margin-top: 1rem;
+            background: #D4AF37;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+        }
+
+        .blessings-area textarea {
+            width: 100%;
+            background: #0C0C14;
+            border: 1px solid #2F2F3F;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            resize: vertical;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.7rem;
+            color: #6A6A82;
+            border-top: 1px solid #20202A;
+            margin-top: 1rem;
+        }
+
+        .toast-message {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #D4AF37;
+            color: #0A0A0F;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+        }
+        button {
+            cursor: pointer;
+        }
+        @media (max-width: 520px) {
+            .chip {
+                padding: 6px 14px;
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <div class="wolf-glow">🐺</div>
+    <h1>REH STATUS DO LOBO</h1>
+    <p style="font-size: 0.85rem; opacity:0.8;">Fé • Força • Foco • Propósito</p>
+    <div class="badge-streak" id="streakCounter">
+        <i class="fas fa-fire"></i> <span id="streakDays">0</span> dias de fé firme
+    </div>
+</div>
+
+<div class="app-container">
+    <!-- Versículo do dia -->
+    <div class="glass-card">
+        <div style="display: flex; gap: 10px; align-items:center;"><i class="fas fa-scroll" style="color:#D4AF37"></i><h3 style="font-weight:600">Versículo do Dia</h3></div>
+        <div class="verse-text" id="dailyVerseText">"Confie no Senhor de todo o coração..."</div>
+        <span class="ref-gold" id="dailyVerseRef">Provérbios 3:5</span>
+    </div>
+
+    <!-- menu em chips -->
+    <div class="menu-chips" id="menuChips">
+        <button class="chip" data-panel="palavra"><i class="fas fa-bible"></i> Palavra</button>
+        <button class="chip" data-panel="oracoes"><i class="fas fa-hands-praying"></i> Orações</button>
+        <button class="chip" data-panel="videos"><i class="fas fa-video"></i> Vídeos</button>
+        <button class="chip" data-panel="imagens"><i class="fas fa-image"></i> Imagens</button>
+        <button class="chip" data-panel="bencaos"><i class="fas fa-book-open"></i> Bênçãos</button>
+        <button class="chip" data-panel="favoritos"><i class="fas fa-heart"></i> Favoritos</button>
+        <button class="chip" data-panel="premium"><i class="fas fa-crown"></i> Premium</button>
+    </div>
+
+    <!-- painéis -->
+    <div id="palavraPanel" class="dynamic-panel active-panel">
+        <div class="glass-card">
+            <h3><i class="fas fa-dove"></i> Palavra de Hoje</h3>
+            <div class="verse-text" style="font-size:1.2rem;">"Tudo posso naquele que me fortalece."</div>
+            <span class="ref-gold">Filipenses 4:13</span>
+            <p style="margin-top: 1rem; background:#101018; padding: 1rem; border-radius: 1rem;">🐺 O lobo que caminha com Deus nunca caça sozinho. Fortaleça sua mente e espírito nessa verdade.</p>
+        </div>
+    </div>
+
+    <div id="oracoesPanel" class="dynamic-panel">
+        <div class="glass-card">
+            <h3><i class="fas fa-pray"></i> Orações do Lobo</h3>
+            <div class="search-area"><i class="fas fa-search"></i><input type="text" id="searchOracoes" placeholder="Buscar oração..."></div>
+            <div id="oracoesList"></div>
+        </div>
+    </div>
+
+    <div id="videosPanel" class="dynamic-panel">
+        <div class="glass-card">
+            <h3><i class="fas fa-play"></i> Status em Vídeo</h3>
+            <div class="search-area"><i class="fas fa-search"></i><input type="text" id="searchVideos" placeholder="Filtrar vídeo..."></div>
+            <div id="videosList"></div>
+        </div>
+    </div>
+
+    <div id="imagensPanel" class="dynamic-panel">
+        <div class="glass-card">
+            <h3><i class="fas fa-images"></i> Imagens 9:16</h3>
+            <div class="search-area"><i class="fas fa-search"></i><input type="text" id="searchImagens" placeholder="Buscar imagem..."></div>
+            <div id="imagensList"></div>
+        </div>
+    </div>
+
+    <div id="bencaosPanel" class="dynamic-panel">
+        <div class="glass-card">
+            <h3><i class="fas fa-feather-alt"></i> Minhas Bênçãos</h3>
+            <p style="font-size:0.8rem; margin-bottom:10px;">Anote suas conquistas, vitórias e gratidão:</p>
+            <textarea id="blessingsText" rows="4" placeholder="Ex: Consegui um novo emprego, minha família está em paz, Deus me deu força..."></textarea>
+            <button id="saveBlessingsBtn" style="background:#D4AF37; margin-top:12px; border:none; padding:8px; border-radius:40px; font-weight:bold; width:100%;">💾 SALVAR LEMBRETES</button>
+        </div>
+    </div>
+
+    <div id="favoritosPanel" class="dynamic-panel">
+        <div class="glass-card">
+            <h3><i class="fas fa-heart"></i> Meu arsenal de fé</h3>
+            <div id="favoritosLista"></div>
+        </div>
+    </div>
+
+    <div id="premiumPanel" class="dynamic-panel">
+        <div class="glass-card" style="text-align:center;">
+            <i class="fas fa-crown" style="font-size:3rem; color:#D4AF37;"></i>
+            <h3>Área dos Lobos Alfa</h3>
+            <p style="margin:1rem 0">📦 Conteúdo exclusivo semanal, estudos profundos, wallpapers e vídeos originais.</p>
+            <div style="background:#101018; border-radius:1rem; padding:1rem; margin:1rem 0">
+                <p>✔ Pacote de imagens premium</p>
+                <p>✔ Devocionais em áudio</p>
+                <p>✔ Desafios de fé</p>
+            </div>
+            <button id="premiumActionBtn" class="btn-premium" style="background:#D4AF37; border:none; padding:12px 24px; border-radius:40px; font-weight:bold;">🔥 Tornar-se Membro</button>
+        </div>
+    </div>
+</div>
+<footer>© 2026 REH STATUS DO LOBO — fé que não recua</footer>
+<div id="toastGlobal" class="toast-message"></div>
+
+<!-- modal visualização -->
+<div id="previewModal" class="modal-preview">
+    <div class="modal-content">
+        <i class="fas fa-eye" style="font-size:2rem; color:#D4AF37;"></i>
+        <p id="modalMsg" style="margin: 1rem 0;">Conteúdo especial</p>
+        <button class="btn-close-modal" id="closeModalBtn">Fechar</button>
+    </div>
+</div>
+
+<script>
+    // ======================== DADOS ========================
+    const oracoesDB = [
+        { id:"or1", nome:"🌅 Oração da Manhã", texto:"Senhor, renova minhas forças como a águia. Guia meus passos nesse dia." },
+        { id:"or2", nome:"🌙 Oração da Noite", texto:"Agradeço pelo descanso e proteção. Em Tuas mãos entrego meu sono." },
+        { id:"or3", nome:"🙏 Oração de Gratidão", texto:"Grato por cada bênção, visível e invisível. Meu coração te louva." },
+        { id:"or4", nome:"🛡️ Oração de Proteção", texto:"Cobre-nos com Teu sangue, livra-nos de todo mal e perigo." },
+        { id:"or5", nome:"🐺 Oração do Lobo", texto:"Dá-me coragem para lutar, humildade para seguir, e fé para nunca desistir." }
+    ];
+    const videosDB = [
+        { id:"vid1", nome:"🎬 Status: Fé Inabalável", desc:"Vídeo curto para stories" },
+        { id:"vid2", nome:"🎬 Status: Lobo Guerreiro", desc:"Força e determinação" },
+        { id:"vid3", nome:"🎬 Status: Jesus é o Caminho", desc:"Cristão motivacional" }
+    ];
+    const imagensDB = [
+        { id:"img1", nome:"🖼️ Lobo e o Salmo 23", desc:"Arte exclusiva HD" },
+        { id:"img2", nome:"🖼️ Bom Dia com Fé", desc:"Sol da justiça" },
+        { id:"img3", nome:"🖼️ Força que Vem de Deus", desc:"Versículo Isaías 40:31" },
+        { id:"img4", nome:"🖼️ Cruz e Lobo", desc:"Cenário místico" }
+    ];
+
+    let favoritos = []; // cada item: {type, id, nome, desc?}
+    let streakDays = localStorage.getItem("reh_streak") ? parseInt(localStorage.getItem("reh_streak")) : 1;
+    let lastDate = localStorage.getItem("reh_lastdate");
+
+    function updateStreakUI() {
+        document.getElementById("streakDays").innerText = streakDays;
+    }
+    function checkDailyStreak() {
+        const today = new Date().toDateString();
+        if(lastDate !== today) {
+            if(lastDate) {
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                if(lastDate === yesterday.toDateString()) {
+                    streakDays++;
+                } else {
+                    streakDays = 1;
+                }
+            } else {
+                streakDays = 1;
+            }
+            localStorage.setItem("reh_streak", streakDays);
+            localStorage.setItem("reh_lastdate", today);
+            updateStreakUI();
+        } else {
+            updateStreakUI();
+        }
+    }
+    checkDailyStreak();
+
+    // versículo dinâmico
+    const versesSet = [
+        { text:"Entrega o teu caminho ao Senhor; confia nele, e ele tudo fará.", ref:"Salmos 37:5" },
+        { text:"O Senhor é o meu pastor; nada me faltará.", ref:"Salmos 23:1" },
+        { text:"Não temas, porque eu sou contigo; não te assombres, porque eu sou teu Deus.", ref:"Isaías 41:10" },
+        { text:"Tudo posso naquele que me fortalece.", ref:"Filipenses 4:13" }
+    ];
+    const todayVerse = versesSet[new Date().getDate() % versesSet.length];
+    document.getElementById("dailyVerseText").innerText = todayVerse.text;
+    document.getElementById("dailyVerseRef").innerHTML = todayVerse.ref;
+
+    // FAVORITOS localStorage
+    function loadFavs() {
+        const saved = localStorage.getItem("reh_favs_lobo");
+        if(saved) favoritos = JSON.parse(saved);
+        else favoritos = [];
+        renderAllFavDependents();
+    }
+    function saveFavs() {
+        localStorage.setItem("reh_favs_lobo", JSON.stringify(favoritos));
+        renderAllFavDependents();
+    }
+    function isFav(type, id) { return favoritos.some(f => f.type === type && f.id === id); }
+    function addFav(type, id, nome, desc) {
+        if(!isFav(type, id)) {
+            favoritos.push({ type, id, nome, desc: desc || nome });
+            saveFavs();
+            showToast(`❤️ "${nome}" salvo nos favoritos`);
+        } else { showToast(`📌 Já está nos favoritos`); }
+    }
+    function removeFav(type, id) {
+        favoritos = favoritos.filter(f => !(f.type === type && f.id === id));
+        saveFavs();
+        showToast(`🗑️ Removido dos favoritos`);
+    }
+    function toggleFav(e, type, id, nome, desc) {
+        e.stopPropagation();
+        if(isFav(type, id)) removeFav(type, id);
+        else addFav(type, id, nome, desc);
+    }
+
+    function renderAllFavDependents() {
+        renderOracoesList();
+        renderVideosList();
+        renderImagensList();
+        renderFavoritosPanel();
+    }
+
+    function renderOracoesList(filter = "") {
+        const container = document.getElementById("oracoesList");
+        let items = oracoesDB.filter(o => o.nome.toLowerCase().includes(filter.toLowerCase()) || o.texto.toLowerCase().includes(filter.toLowerCase()));
+        container.innerHTML = "";
+        if(items.length === 0) { container.innerHTML = "<div class='empty-msg'>Nenhuma oração encontrada 🕊️</div>"; return; }
+        items.forEach(or => {
+            const fav = isFav("oracao", or.id);
+            const div = document.createElement("div");
+            div.className = "item-card";
+            div.innerHTML = `
+                <div class="item-left"><i class="fas fa-praying-hands" style="color:#D4AF37"></i> <span>${or.nome}</span></div>
+                <button class="fav-btn" data-type="oracao" data-id="${or.id}" data-nome="${or.nome}" data-desc="${or.texto}"><i class="fas ${fav ? 'fa-heart' : 'fa-heart-broken'}"></i></button>
+            `;
+            const btn = div.querySelector(".fav-btn");
+            btn.addEventListener("click", (e) => toggleFav(e, "oracao", or.id, or.nome, or.texto));
+            div.addEventListener("click", () => showModal(`🙏 ${or.texto}`));
+            container.appendChild(div);
+        });
+    }
+    function renderVideosList(filter = "") {
+        const container = document.getElementById("videosList");
+        let items = videosDB.filter(v => v.nome.toLowerCase().includes(filter.toLowerCase()));
+        container.innerHTML = "";
+        if(items.length === 0) { container.innerHTML = "<div class='empty-msg'>Nenhum vídeo encontrado 🎥</div>"; return; }
+        items.forEach(vid => {
+            const fav = isFav("video", vid.id);
+            const div = document.createElement("div");
+            div.className = "item-card";
+            div.innerHTML = `<div class="item-left"><i class="fas fa-video" style="color:#D4AF37"></i> ${vid.nome}</div>
+                <button class="fav-btn" data-type="video" data-id="${vid.id}" data-nome="${vid.nome}"><i class="fas ${fav ? 'fa-heart' : 'fa-heart-broken'}"></i></button>`;
+            const btn = div.querySelector(".fav-btn");
+            btn.addEventListener("click", (e) => toggleFav(e, "video", vid.id, vid.nome, vid.desc));
+            div.addEventListener("click", () => showModal(`🎬 ${vid.desc} — disponível em breve no app.`));
+            container.appendChild(div);
+        });
+    }
+    function renderImagensList(filter = "") {
+        const container = document.getElementById("imagensList");
+        let items = imagensDB.filter(i => i.nome.toLowerCase().includes(filter.toLowerCase()));
+        container.innerHTML = "";
+        if(items.length === 0) { container.innerHTML = "<div class='empty-msg'>Nenhuma imagem encontrada 🖼️</div>"; return; }
+        items.forEach(img => {
+            const fav = isFav("imagem", img.id);
+            const div = document.createElement("div");
+            div.className = "item-card";
+            div.innerHTML = `<div class="item-left"><i class="fas fa-image" style="color:#D4AF37"></i> ${img.nome}</div>
+                <button class="fav-btn" data-type="imagem" data-id="${img.id}" data-nome="${img.nome}"><i class="fas ${fav ? 'fa-heart' : 'fa-heart-broken'}"></i></button>`;
+            const btn = div.querySelector(".fav-btn");
+            btn.addEventListener("click", (e) => toggleFav(e, "imagem", img.id, img.nome, img.desc));
+            div.addEventListener("click", () => showModal(`🖼️ ${img.desc}\n🔹 Imagem 9:16 para status.`));
+            container.appendChild(div);
+        });
+    }
+    function renderFavoritosPanel() {
+        const container = document.getElementById("favoritosLista");
+        if(favoritos.length === 0) { container.innerHTML = "<div class='empty-msg'>⭐ Nenhum favorito ainda. Clique no coração nos itens.</div>"; return; }
+        container.innerHTML = "";
+        favoritos.forEach(fav => {
+            const div = document.createElement("div");
+            div.className = "item-card";
+            div.innerHTML = `<div class="item-left"><i class="fas ${fav.type === 'oracao' ? 'fa-pray' : fav.type === 'video' ? 'fa-play' : 'fa-camera'}" style="color:#D4AF37"></i> ${fav.nome}</div>
+                <button class="fav-btn remove-fav-only" data-type="${fav.type}" data-id="${fav.id}"><i class="fas fa-trash-alt"></i></button>`;
+            const removeBtn = div.querySelector(".remove-fav-only");
+            removeBtn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                removeFav(fav.type, fav.id);
+            });
+            div.addEventListener("click", () => showModal(`📌 ${fav.desc || fav.nome} — salvo em sua coleção`));
+            container.appendChild(div);
+        });
+    }
+
+    // bênçãos
+    const blessingsTextarea = document.getElementById("blessingsText");
+    const savedBlessings = localStorage.getItem("reh_blessings");
+    if(savedBlessings) blessingsTextarea.value = savedBlessings;
+    document.getElementById("saveBlessingsBtn").addEventListener("click", () => {
+        localStorage.setItem("reh_blessings", blessingsTextarea.value);
+        showToast("📖 Suas bênçãos foram salvas!");
+    });
+
+    // search events
+    document.getElementById("searchOracoes")?.addEventListener("input", (e) => renderOracoesList(e.target.value));
+    document.getElementById("searchVideos")?.addEventListener("input", (e) => renderVideosList(e.target.value));
+    document.getElementById("searchImagens")?.addEventListener("input", (e) => renderImagensList(e.target.value));
+
+    // painel ativo (menu)
+    function showPanel(panelId) {
+        document.querySelectorAll('.dynamic-panel').forEach(p => p.classList.remove('active-panel'));
+        const targetPanel = document.getElementById(panelId + "Panel");
+        if(targetPanel) targetPanel.classList.add('active-panel');
+        document.querySelectorAll('.chip').forEach(chip => chip.classList.remove('active-chip'));
+        const activeChip = document.querySelector(`.chip[data-panel="${panelId}"]`);
+        if(activeChip) activeChip.classList.add('active-chip');
+    }
+    document.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener("click", () => {
+            const panelName = chip.getAttribute("data-panel");
+            showPanel(panelName);
+        });
+    });
+    // modal
+    const modal = document.getElementById("previewModal");
+    const modalMsg = document.getElementById("modalMsg");
+    function showModal(msg) {
+        modalMsg.innerText = msg;
+        modal.classList.add("show");
+    }
+    document.getElementById("closeModalBtn").addEventListener("click", () => modal.classList.remove("show"));
+    modal.addEventListener("click", (e) => { if(e.target === modal) modal.classList.remove("show"); });
+
+    function showToast(msg) {
+        const toast = document.getElementById("toastGlobal");
+        toast.innerText = msg;
+        toast.style.opacity = "1";
+        setTimeout(() => toast.style.opacity = "0", 2200);
+    }
+    document.getElementById("premiumActionBtn")?.addEventListener("click", () => showToast("🌟 Em breve, comunidade de lobos em oração!"));
+    
+    // inicializar todos os dados
+    loadFavs();
+    renderOracoesList();
+    renderVideosList();
+    renderImagensList();
+    renderFavoritosPanel();
+    // painel inicial 'palavra'
+    showPanel('palavra');
+</script>
+</body>
+</html>
